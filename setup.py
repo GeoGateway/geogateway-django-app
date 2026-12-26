@@ -1,5 +1,5 @@
 
-import distutils
+import logging
 import os
 import subprocess
 
@@ -15,13 +15,13 @@ def build_js():
 # https://stackoverflow.com/a/36902139
 class BuildJSDevelopCommand(develop):
     def run(self):
-        self.announce("Building JS code", level=distutils.log.INFO)
+        self.announce("Building JS code", level=logging.INFO)
         build_js()
         super().run()
 
 class BuildJSInstallCommand(install):
     def run(self):
-        self.announce("Building JS code", level=distutils.log.INFO)
+        self.announce("Building JS code", level=logging.INFO)
         build_js()
         super().run()
 
